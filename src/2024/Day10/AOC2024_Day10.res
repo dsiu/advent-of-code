@@ -25,7 +25,7 @@ type agenda = array<agendum>
 let parse: string => Array2D.t<int> = data => {
   data
   ->splitNewline
-  ->Array.map(Fn.andThen(String.trim, Utils.splitChars))
+  ->Array.map(String.trim->Fn.andThen(Utils.splitChars))
   ->Array.reduceWithIndex([], (acc, row, _r) => {
     [...acc, row->Array.mapWithIndex((col, _c) => Int.fromString(col)->Option.getOr(-1))]
   })

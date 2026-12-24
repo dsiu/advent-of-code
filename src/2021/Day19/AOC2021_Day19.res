@@ -35,14 +35,14 @@ module Scanner = {
     let ras = [
       nullTrans,
       rotY,
-      andThen(rotY, rotY),
-      andThen3(rotY, rotY, rotY),
+      rotY->andThen(rotY),
+      rotY->andThen3(rotY, rotY),
       rotZ,
-      andThen3(rotZ, rotZ, rotZ),
+      rotZ->andThen3(rotZ, rotZ),
     ]
-    let rbs = [nullTrans, rotX, andThen(rotX, rotX), andThen3(rotX, rotX, rotX)]
+    let rbs = [nullTrans, rotX, rotX->andThen(rotX), rotX->andThen3(rotX, rotX)]
 
-    StdlibFp.Array.combination2(ras, rbs, (a, b) => andThen(a, b))
+    StdlibFp.Array.combination2(ras, rbs, (a, b) => a->andThen(b))
   }
 
   //  rotations->Array.length->log
@@ -145,7 +145,7 @@ module Scanner = {
       let transB2 = beacons2->Array.map(b => {b->rot->translation})
 
       let len = interact(beacons1, transB2)->Belt.Set.size
-      len >= 12 ? Some(andThen(rot, translation)) : None
+      len >= 12 ? Some(rot->andThen(translation)) : None
     })
   }
 

@@ -121,9 +121,8 @@ let parse = data =>
   data
   ->splitNewline
   ->Array.map(
-    StdlibFp.Function.andThen(
-      Stdlib.String.trim,
-      x => x->Utils.splitChars->Array.map(intFromStringExn),
+    Stdlib.String.trim->StdlibFp.Function.andThen(x =>
+      x->Utils.splitChars->Array.map(intFromStringExn)
     ),
   )
 

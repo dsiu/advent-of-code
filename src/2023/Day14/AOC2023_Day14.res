@@ -86,7 +86,7 @@ let scoreGrid: grid => int = grid => {
   indexedGird->Array.map(scoreRow)->Array.sum(module(Int))
 }
 
-let rotate1: grid => grid = Fn.andThen(Array.map(_, Array.toReversed), Array.transpose)
+let rotate1: grid => grid = Array.map(_, Array.toReversed)->Fn.andThen(Array.transpose)
 
 let rec runNTimes = (n, f, x) => n == 0 ? x : runNTimes(n - 1, f, f(x))
 
