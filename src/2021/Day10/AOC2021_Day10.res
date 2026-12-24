@@ -208,7 +208,7 @@ let process = xs => {
 let parse = data =>
   data
   ->splitNewline
-  ->Array.map(StdlibFp.Function.compose(Stdlib.String.trim, Utils.splitChars, ...))
+  ->Array.map(StdlibFp.Function.andThen(Stdlib.String.trim, Utils.splitChars))
 
 let examples = () => {
   let parent = ParseTree.makeNodeFromStr("(", 1, ")", 2)

@@ -6,7 +6,7 @@ open Utils
 let log = Js.Console.log
 let log2 = Js.Console.log2
 
-let {compose, compose3} = module(Stdlib__Function)
+let {andThen, andThen3} = module(Stdlib__Function)
 
 module Scanner = {
   // Coord Type [should refactor out]
@@ -35,14 +35,14 @@ module Scanner = {
     let ras = [
       nullTrans,
       rotY,
-      compose(rotY, rotY, ...),
-      compose3(rotY, rotY, rotY, ...),
+      andThen(rotY, rotY),
+      andThen3(rotY, rotY, rotY),
       rotZ,
-      compose3(rotZ, rotZ, rotZ, ...),
+      andThen3(rotZ, rotZ, rotZ),
     ]
-    let rbs = [nullTrans, rotX, compose(rotX, rotX, ...), compose3(rotX, rotX, rotX, ...)]
+    let rbs = [nullTrans, rotX, andThen(rotX, rotX), andThen3(rotX, rotX, rotX)]
 
-    StdlibFp.Array.combination2(ras, rbs, (a, b) => compose(a, b, ...))
+    StdlibFp.Array.combination2(ras, rbs, (a, b) => andThen(a, b))
   }
 
   //  rotations->Array.length->log
@@ -145,7 +145,7 @@ module Scanner = {
       let transB2 = beacons2->Array.map(b => {b->rot->translation})
 
       let len = interact(beacons1, transB2)->Belt.Set.size
-      len >= 12 ? Some(compose(rot, translation, ...)) : None
+      len >= 12 ? Some(andThen(rot, translation)) : None
     })
   }
 

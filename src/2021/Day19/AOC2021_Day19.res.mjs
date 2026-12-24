@@ -93,20 +93,20 @@ function translate(param, param$1) {
 let ras = [
   nullTrans,
   rotY,
-  extra => Stdlib__Function.compose(rotY, rotY, extra),
-  extra => Stdlib__Function.compose3(rotY, rotY, rotY, extra),
+  Stdlib__Function.andThen(rotY, rotY),
+  Stdlib__Function.andThen3(rotY, rotY, rotY),
   rotZ,
-  extra => Stdlib__Function.compose3(rotZ, rotZ, rotZ, extra)
+  Stdlib__Function.andThen3(rotZ, rotZ, rotZ)
 ];
 
 let rbs = [
   nullTrans,
   rotX,
-  extra => Stdlib__Function.compose(rotX, rotX, extra),
-  extra => Stdlib__Function.compose3(rotX, rotX, rotX, extra)
+  Stdlib__Function.andThen(rotX, rotX),
+  Stdlib__Function.andThen3(rotX, rotX, rotX)
 ];
 
-let rotations = Stdlib__Array.combination2(ras, rbs, (a, b) => (extra => Stdlib__Function.compose(a, b, extra)));
+let rotations = Stdlib__Array.combination2(ras, rbs, Stdlib__Function.andThen);
 
 let cmp = Primitive_object.compare;
 
@@ -221,7 +221,7 @@ function matchingTransformAll(scanner1, scanner2) {
     let transB2 = Belt_Array.map(beacons2, b => translate(t, rot(b)));
     let len = Belt_Set.size(interact(beacons1, transB2));
     if (len >= 12) {
-      return extra => Stdlib__Function.compose(rot, translation, extra);
+      return Stdlib__Function.andThen(rot, translation);
     }
   });
 }
@@ -406,15 +406,15 @@ function solvePart2(data) {
   return part2(reconstructScanners(scanners));
 }
 
-let compose = Stdlib__Function.compose;
+let andThen = Stdlib__Function.andThen;
 
-let compose3 = Stdlib__Function.compose3;
+let andThen3 = Stdlib__Function.andThen3;
 
 export {
   log,
   log2,
-  compose,
-  compose3,
+  andThen,
+  andThen3,
   Scanner,
   parse,
   reconstructScanners,
@@ -423,4 +423,4 @@ export {
   solvePart1,
   solvePart2,
 }
-/* rotations Not a pure module */
+/* ras Not a pure module */

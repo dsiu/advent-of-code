@@ -150,7 +150,7 @@ let Octopus = {
 };
 
 function parse(data) {
-  return Belt_Array.map(Utils$AdventOfCode.splitNewline(data), extra => Stdlib__Function.compose(prim => prim.trim(), x => Belt_Array.map(Utils$AdventOfCode.splitChars(x), Utils$AdventOfCode.intFromStringExn), extra));
+  return Belt_Array.map(Utils$AdventOfCode.splitNewline(data), Stdlib__Function.andThen(prim => prim.trim(), x => Belt_Array.map(Utils$AdventOfCode.splitChars(x), Utils$AdventOfCode.intFromStringExn)));
 }
 
 function solvePart1_try(data) {

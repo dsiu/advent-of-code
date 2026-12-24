@@ -117,9 +117,7 @@ function scoreGrid(grid) {
   });
 }
 
-function rotate1(extra) {
-  return Stdlib__Function.compose(__x => __x.map(prim => prim.toReversed()), Stdlib__Array.transpose, extra);
-}
+let rotate1 = Stdlib__Function.andThen(__x => __x.map(prim => prim.toReversed()), Stdlib__Array.transpose);
 
 function runNTimes(_n, f, _x) {
   while (true) {
@@ -250,4 +248,4 @@ export {
   solvePart1,
   solvePart2,
 }
-/* Stdlib__Int Not a pure module */
+/* rotate1 Not a pure module */

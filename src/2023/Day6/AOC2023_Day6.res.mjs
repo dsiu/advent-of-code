@@ -129,7 +129,7 @@ let SheetParser = {
 
 function parse(data) {
   let lines = Utils$AdventOfCode.splitNewline(data).map(prim => prim.trim());
-  let parseLine = (line, prefix) => Stdlib__Option.getExn(Stdlib__Option.map(line, s => Utils$AdventOfCode.splitSpace(s.replace(prefix, "")).filter(extra => Stdlib__Function.complement(Stdlib__String.isEmpty, extra)).map(Utils$AdventOfCode.intFromStringExn)), undefined);
+  let parseLine = (line, prefix) => Stdlib__Option.getExn(Stdlib__Option.map(line, s => Utils$AdventOfCode.splitSpace(s.replace(prefix, "")).filter(Stdlib__Function.complement(Stdlib__String.isEmpty)).map(Utils$AdventOfCode.intFromStringExn)), undefined);
   let times = parseLine(lines[0], "Time:");
   let distances = parseLine(lines[1], "Distance:");
   return Stdlib__Array.map2(times, distances, mkRaceFromInt);

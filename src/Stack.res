@@ -127,14 +127,14 @@ module MakeStack = (Item: StackItem) => {
   // Words based on composition
   // ==============================================
 
-  let {compose, compose4} = module(StdlibFp.Function)
-  let square = compose(dup, mul, ...)
+  let {andThen, andThen4} = module(StdlibFp.Function)
+  let square = andThen(dup, mul)
 
-  let cube = compose4(dup, dup, mul, mul, ...)
+  let cube = andThen4(dup, dup, mul, mul)
 
   //  let sum_numbers_upto = [dup, one, add, mul, two, div]->composeN
 
-  let sum_numbers_upto = compose(compose4(dup, one, add, mul, ...), compose(two, div, ...), ...)
+  let sum_numbers_upto = andThen(andThen4(dup, one, add, mul), andThen(two, div))
 }
 
 module IntOps = {

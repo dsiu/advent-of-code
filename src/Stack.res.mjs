@@ -72,9 +72,9 @@ function MakeStack(Item) {
   let sub = __x => binary(Item.sub, __x);
   let div = __x => binary(Item.div, __x);
   let neg = __x => unary(x => Item.neg(x), __x);
-  let square = extra => Stdlib__Function.compose(dup, mul, extra);
-  let cube = extra => Stdlib__Function.compose4(dup, dup, mul, mul, extra);
-  let sum_numbers_upto = extra => Stdlib__Function.compose(extra => Stdlib__Function.compose4(dup, one, add, mul, extra), extra => Stdlib__Function.compose(two, div, extra), extra);
+  let square = Stdlib__Function.andThen(dup, mul);
+  let cube = Stdlib__Function.andThen4(dup, dup, mul, mul);
+  let sum_numbers_upto = Stdlib__Function.andThen(Stdlib__Function.andThen4(dup, one, add, mul), Stdlib__Function.andThen(two, div));
   return {
     push: push,
     pop: pop,
@@ -97,8 +97,8 @@ function MakeStack(Item) {
     sub: sub,
     div: div,
     neg: neg,
-    compose: Stdlib__Function.compose,
-    compose4: Stdlib__Function.compose4,
+    andThen: Stdlib__Function.andThen,
+    andThen4: Stdlib__Function.andThen4,
     square: square,
     cube: cube,
     sum_numbers_upto: sum_numbers_upto
@@ -248,17 +248,11 @@ function neg$1(__x) {
   return unary(x => -x | 0, __x);
 }
 
-function square(extra) {
-  return Stdlib__Function.compose(dup, mul$1, extra);
-}
+let square = Stdlib__Function.andThen(dup, mul$1);
 
-function cube(extra) {
-  return Stdlib__Function.compose4(dup, dup, mul$1, mul$1, extra);
-}
+let cube = Stdlib__Function.andThen4(dup, dup, mul$1, mul$1);
 
-function sum_numbers_upto(extra) {
-  return Stdlib__Function.compose(extra => Stdlib__Function.compose4(dup, one, add$1, mul$1, extra), extra => Stdlib__Function.compose(two, div$1, extra), extra);
-}
+let sum_numbers_upto = Stdlib__Function.andThen(Stdlib__Function.andThen4(dup, one, add$1, mul$1), Stdlib__Function.andThen(two, div$1));
 
 let StackInt = {
   push: push,
@@ -282,8 +276,8 @@ let StackInt = {
   sub: sub$1,
   div: div$1,
   neg: neg$1,
-  compose: Stdlib__Function.compose,
-  compose4: Stdlib__Function.compose4,
+  andThen: Stdlib__Function.andThen,
+  andThen4: Stdlib__Function.andThen4,
   square: square,
   cube: cube,
   sum_numbers_upto: sum_numbers_upto
@@ -434,17 +428,11 @@ function neg$3(__x) {
   return unary$1(x => 0.0 - x, __x);
 }
 
-function square$1(extra) {
-  return Stdlib__Function.compose(dup$1, mul$3, extra);
-}
+let square$1 = Stdlib__Function.andThen(dup$1, mul$3);
 
-function cube$1(extra) {
-  return Stdlib__Function.compose4(dup$1, dup$1, mul$3, mul$3, extra);
-}
+let cube$1 = Stdlib__Function.andThen4(dup$1, dup$1, mul$3, mul$3);
 
-function sum_numbers_upto$1(extra) {
-  return Stdlib__Function.compose(extra => Stdlib__Function.compose4(dup$1, one$1, add$3, mul$3, extra), extra => Stdlib__Function.compose(two$1, div$3, extra), extra);
-}
+let sum_numbers_upto$1 = Stdlib__Function.andThen(Stdlib__Function.andThen4(dup$1, one$1, add$3, mul$3), Stdlib__Function.andThen(two$1, div$3));
 
 let StackFloat = {
   push: push$1,
@@ -468,8 +456,8 @@ let StackFloat = {
   sub: sub$3,
   div: div$3,
   neg: neg$3,
-  compose: Stdlib__Function.compose,
-  compose4: Stdlib__Function.compose4,
+  andThen: Stdlib__Function.andThen,
+  andThen4: Stdlib__Function.andThen4,
   square: square$1,
   cube: cube$1,
   sum_numbers_upto: sum_numbers_upto$1
@@ -482,4 +470,4 @@ export {
   FloatOps,
   StackFloat,
 }
-/* No side effect */
+/* square Not a pure module */

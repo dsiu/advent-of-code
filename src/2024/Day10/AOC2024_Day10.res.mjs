@@ -21,7 +21,7 @@ function log2(prim0, prim1) {
 }
 
 function parse(data) {
-  return Stdlib__Array.reduceWithIndex(Utils$AdventOfCode.splitNewline(data).map(__x => Stdlib__Function.compose(prim => prim.trim(), Utils$AdventOfCode.splitChars, __x)), [], (acc, row, _r) => Belt_Array.concatMany([
+  return Stdlib__Array.reduceWithIndex(Utils$AdventOfCode.splitNewline(data).map(Stdlib__Function.andThen(prim => prim.trim(), Utils$AdventOfCode.splitChars)), [], (acc, row, _r) => Belt_Array.concatMany([
     acc,
     [row.map((col, _c) => Stdlib__Option.getOr(Stdlib__Int.fromString(col, undefined), -1))]
   ]));

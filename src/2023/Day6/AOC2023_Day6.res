@@ -191,7 +191,7 @@ let parse = data => {
       s
       ->String.replace(prefix, "")
       ->splitSpace
-      ->Array.filter(Fn.complement(String.isEmpty, ...))
+      ->Array.filter(Fn.complement(String.isEmpty))
       ->Array.map(intFromStringExn)
     )
     ->Option.getExn

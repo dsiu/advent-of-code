@@ -391,7 +391,7 @@ function process(xs) {
 }
 
 function parse(data) {
-  return Belt_Array.map(Utils$AdventOfCode.splitNewline(data), extra => Stdlib__Function.compose(prim => prim.trim(), Utils$AdventOfCode.splitChars, extra));
+  return Belt_Array.map(Utils$AdventOfCode.splitNewline(data), Stdlib__Function.andThen(prim => prim.trim(), Utils$AdventOfCode.splitChars));
 }
 
 function examples() {
