@@ -130,11 +130,11 @@ module MakeStack = (Item: StackItem) => {
   let {andThen, andThen4} = module(StdlibFp.Function)
   let square = dup->andThen(mul)
 
-  let cube = dup->andThen4(dup, mul, mul)
+  let cube = andThen4(dup, dup, mul, mul)
 
   //  let sum_numbers_upto = [dup, one, add, mul, two, div]->composeN
 
-  let sum_numbers_upto = dup->andThen4(one, add, mul)->andThen(two->andThen(div))
+  let sum_numbers_upto = andThen4(dup, one, add, mul)->andThen(two->andThen(div))
 }
 
 module IntOps = {

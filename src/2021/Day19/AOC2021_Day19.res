@@ -36,11 +36,11 @@ module Scanner = {
       nullTrans,
       rotY,
       rotY->andThen(rotY),
-      rotY->andThen3(rotY, rotY),
+      andThen3(rotY, rotY, rotY),
       rotZ,
-      rotZ->andThen3(rotZ, rotZ),
+      andThen3(rotZ, rotZ, rotZ),
     ]
-    let rbs = [nullTrans, rotX, rotX->andThen(rotX), rotX->andThen3(rotX, rotX)]
+    let rbs = [nullTrans, rotX, rotX->andThen(rotX), andThen3(rotX, rotX, rotX)]
 
     StdlibFp.Array.combination2(ras, rbs, (a, b) => a->andThen(b))
   }

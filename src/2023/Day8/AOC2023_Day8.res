@@ -116,7 +116,7 @@ let part2: ((array<direction>, desert)) => bigint = ((directions, desert)) => {
   desert
   ->Map.keys
   ->Iterator.toArray
-  ->Array.filter(String.last->Fn.andThen3(String.compare("A", ...), Ordering.isEqual))
+  ->Array.filter(Fn.andThen3(String.last, String.compare("A", ...), Ordering.isEqual))
   ->Array.map(s => walk(desert, directions, {here: s, steps: 0}).steps)
   ->Array.map(BigInt.fromInt)
   ->Array.foldl1(Math.BigInt.lcm)
