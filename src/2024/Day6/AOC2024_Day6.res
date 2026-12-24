@@ -55,7 +55,7 @@ module CoordMap = {
   }
 
   // todo: should move to Std Map
-  let clone = Fn.compose(Map.entries, Map.fromIterator, _)
+  let clone = Map.entries->Fn.andThen(Map.fromIterator)
 
   let inRange: ((Coord_V2.t, Coord_V2.t), Coord_V2.t) => bool = ((min, max), c) => {
     let (r, c) = c

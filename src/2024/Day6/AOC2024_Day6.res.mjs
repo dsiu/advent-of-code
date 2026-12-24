@@ -70,9 +70,7 @@ function find(grid, f) {
   return grid.entries().toArray().find(param => f(param[0], param[1]));
 }
 
-function clone(__x) {
-  return Stdlib__Function.compose(prim => prim.entries(), prim => new Map(prim), __x);
-}
+let clone = Stdlib__Function.andThen(prim => prim.entries(), prim => new Map(prim));
 
 function inRange(param, c) {
   let max = param[1];
@@ -313,4 +311,4 @@ export {
   solvePart1,
   solvePart2,
 }
-/* Stdlib__Array Not a pure module */
+/* clone Not a pure module */
