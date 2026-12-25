@@ -68,7 +68,7 @@ module Dijkstra = (A: AdjacencyList.S, NodeMap: StdlibFp.Map.S with type key = A
       }
     }
 
-    let paths: NodeMap.t<A.node, array<A.node>> = NodeMap.make()
+    let paths: NodeMap.t<array<A.node>> = NodeMap.make()
 
     graph
     ->A.getAllNodes
