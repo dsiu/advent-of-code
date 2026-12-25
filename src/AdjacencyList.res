@@ -35,11 +35,11 @@ module type T = {
 module MakeImpl = (NodeMap: StdlibFp.Map.S, NodeSet: StdlibFp.Set.S with type a = NodeMap.key): (
   S
     with type node = NodeMap.key
-    and type t<'a> = NodeMap.t<NodeMap.key, NodeMap.t<NodeMap.key, option<'a>>>
+    and type t<'a> = NodeMap.t<NodeMap.t<option<'a>>>
 ) => {
   type node = NodeMap.key
   //  type edgeContainer = EdgeC.t<NodeMap.key>
-  type t<'a> = NodeMap.t<NodeMap.key, NodeMap.t<NodeMap.key, option<'a>>>
+  type t<'a> = NodeMap.t<NodeMap.t<option<'a>>>
 
   let nodeMap = module(NodeMap: StdlibFp.Map.S with type key = node)
   let nodeSet = module(NodeSet: StdlibFp.Set.S with type a = node)

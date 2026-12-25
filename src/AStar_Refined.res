@@ -24,10 +24,10 @@ module AStar = (
    * Type definitions for the A* algorithm
    */
   type node = S.node
-  type gScore = NodeMap.t<node, float>
-  type fScore = NodeMap.t<node, float>
-  type cameFrom = NodeMap.t<node, node>
-  type openSet_S = NodeSet.t<node>
+  type gScore = NodeMap.t<float>
+  type fScore = NodeMap.t<float>
+  type cameFrom = NodeMap.t<node>
+  type openSet_S = NodeSet.t
   type openSet_Q = PriorityQueue.queue<float, node>
   type openSet = (openSet_Q, openSet_S)
 
