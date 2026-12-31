@@ -24,7 +24,7 @@ function c(x) {
   return x;
 }
 
-let prim = Stdlib__List.foldLeft0({
+let prim = Stdlib__List.foldl1({
   hd: 10,
   tl: {
     hd: 7,
@@ -40,7 +40,7 @@ let prim = Stdlib__List.foldLeft0({
 
 console.log(prim);
 
-let prim$1 = Stdlib__List.foldRight0({
+let prim$1 = Stdlib__List.foldr1({
   hd: 10,
   tl: {
     hd: 7,
@@ -56,7 +56,7 @@ let prim$1 = Stdlib__List.foldRight0({
 
 console.log(prim$1);
 
-let prim$2 = Stdlib__List.foldLeft0({
+let prim$2 = Stdlib__List.foldl1({
   hd: "a",
   tl: {
     hd: "b",
@@ -72,7 +72,7 @@ let prim$2 = Stdlib__List.foldLeft0({
 
 console.log(prim$2);
 
-let prim$3 = Stdlib__List.foldRight0({
+let prim$3 = Stdlib__List.foldr1({
   hd: "a",
   tl: {
     hd: "b",
