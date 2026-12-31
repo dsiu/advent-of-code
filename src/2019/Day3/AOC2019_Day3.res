@@ -74,9 +74,9 @@ let travelSegment: (path, segment) => path = (path, segment) => {
     TC.List.initialize(distance, ~f=x => x + len + 1),
     // unfold is iterate
     unfold(
+      (0, start),
       ((a, _x)) => a >= distance,
       ((a, x)) => (Location.add(x, delta), (a + 1, Location.add(x, delta))),
-      (0, start),
     ),
   )->TC.List.fold(~initial=visited, ~f=insertStep)
 

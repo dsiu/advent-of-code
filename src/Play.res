@@ -19,8 +19,8 @@ let c = x => x
 //type nonEmpty_1<'a> = First('a) | c('a)
 
 open StdlibFp
-List.foldLeft0(list{10, 7, 5, 1}, (a, b) => a - b)->log
-List.foldRight0(list{10, 7, 5, 1}, (a, b) => a - b)->log
+List.foldl1(list{10, 7, 5, 1}, (a, b) => a - b)->log
+List.foldr1(list{10, 7, 5, 1}, (a, b) => a - b)->log
 
-List.foldLeft0(list{"a", "b", "c", "d"}, (a, b) => a ++ b)->log
-List.foldRight0(list{"a", "b", "c", "d"}, (a, b) => a ++ b)->log
+List.foldl1(list{"a", "b", "c", "d"}, (a, b) => a ++ b)->log
+List.foldr1(list{"a", "b", "c", "d"}, (a, b) => a ++ b)->log

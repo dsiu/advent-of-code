@@ -110,7 +110,10 @@ function travelSegment(path, segment) {
       return TableclothMap.add(visits, loc, param[0]);
     }
   };
-  let visited$p = TableclothList.fold(Stdlib_List.zip(TableclothList.initialize(distance, x => (x + len | 0) + 1 | 0), Stdlib__List.unfold(param => param[0] >= distance, param => {
+  let visited$p = TableclothList.fold(Stdlib_List.zip(TableclothList.initialize(distance, x => (x + len | 0) + 1 | 0), Stdlib__List.unfold([
+    0,
+    start
+  ], param => param[0] >= distance, param => {
     let x = param[1];
     return [
       Coord_V2$AdventOfCode.add(x, delta),
@@ -119,10 +122,7 @@ function travelSegment(path, segment) {
         Coord_V2$AdventOfCode.add(x, delta)
       ]
     ];
-  }, [
-    0,
-    start
-  ])), visited, insertStep);
+  })), visited, insertStep);
   let tip$p = Coord_V2$AdventOfCode.add(start, Coord_V2$AdventOfCode.mul(delta, distance));
   return {
     visited: visited$p,
